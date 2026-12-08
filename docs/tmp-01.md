@@ -19,6 +19,7 @@ public class ApolloApplicationContextInitializer implements ApplicationContextIn
     public void postProcessEnvironment(ConfigurableEnvironment configurableEnvironment, SpringApplication springApplication) {
 
         // should always initialize system properties like app.id in the first place
+        // 支持将系统参数配置到application.yml(比如: app.id apollo.cluster apollo.cache-dir)
         initializeSystemProperty(configurableEnvironment);
 
         Boolean eagerLoadEnabled = configurableEnvironment.getProperty(PropertySourcesConstants.APOLLO_BOOTSTRAP_EAGER_LOAD_ENABLED, Boolean.class, false);
